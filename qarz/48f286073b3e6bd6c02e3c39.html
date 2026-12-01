@@ -30,12 +30,12 @@ input[type=search]{flex:1 1 200px;min-width:0;padding:11px 12px;border:1px solid
 <div class="bar"><input type="search" id="s" placeholder="Mijoz yoki hujjat raqami..."><button class="ch" id="ta">Hammasini ochish</button></div>
 <div id="out"></div></div>
 <script>
-const DATA=[{"c":"AZAM JIYAN","d":"2026-03-07","n":"S01571","s":357280.0,"q":280.0},{"c":"HASANBOY CHAKANA","d":"2026-04-07","n":"S11366","s":1382046.0,"q":46.0},{"c":"HASANBOY CHAKANA","d":"2026-04-15","n":"S14359","s":250069.3,"q":69.3},{"c":"HASANBOY CHAKANA","d":"2026-04-30","n":"S20599","s":15175.0,"q":175.0},{"c":"SAIDAZIM AKA  (BEZ OCHERED)","d":"2026-10-13","n":"S95140","s":4310000.0,"q":4310000.0},{"c":"SAIDAZIM AKA  (BEZ OCHERED)","d":"2026-10-14","n":"S95579","s":758000.0,"q":343200.0},{"c":"SAIDAZIM AKA  (BEZ OCHERED)","d":"2026-10-21","n":"S99430","s":628000.0,"q":467000.0}];const TODAY=new Date("2026-12-01");
+const DATA=[{"c":"AZAM JIYAN","d":"2026-03-07","n":"S01571","s":357280.0,"q":280.0},{"c":"HASANBOY CHAKANA","d":"2026-04-07","n":"S11366","s":1382046.0,"q":46.0},{"c":"HASANBOY CHAKANA","d":"2026-04-15","n":"S14359","s":250069.3,"q":69.3},{"c":"HASANBOY CHAKANA","d":"2026-04-30","n":"S20599","s":15175.0,"q":175.0}];const TODAY=new Date("2026-12-01");
 const fm=n=>Math.round(n).toLocaleString("ru-RU").replace(/ /g," ");
 const fd=s=>s.slice(8)+"."+s.slice(5,7)+"."+s.slice(0,4);
 const days=s=>Math.floor((TODAY-new Date(s))/864e5);
 let onlyOpen=true,onlyOver=false;const OPEN=new Set();
-document.getElementById("sub").textContent="Rixsiyev Abdullox · Hasanboy filiali · holat: 01.12.2026 09:21";
+document.getElementById("sub").textContent="Rixsiyev Abdullox · Hasanboy filiali · holat: 01.12.2026 17:18";
 function draw(){
  const t=document.getElementById("s").value.trim().toLowerCase();
  let rows=DATA.filter(r=>(!onlyOpen||r.q>0)&&(!onlyOver||(r.q>0&&days(r.d)>3))&&(!t||(r.c+" "+r.n).toLowerCase().includes(t)));
