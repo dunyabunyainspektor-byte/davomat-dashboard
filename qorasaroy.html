@@ -704,7 +704,7 @@
     Menejer ustuni: <b>Sotuvçi</b><br>
     Savdo nuqtasi: <b>Qorasaroy filiali POS_1</b><br>
     Davr: <b>Dekabr 2026</b><br>
-    Oxirgi yangilaniş: <b>01.12.2026 12:17</b>
+    Oxirgi yangilaniş: <b>01.12.2026 12:32</b>
   </div>
   <button type="button" id="sbToggle" class="sb-toggle" aria-label="Yon panelni yiğiş / yoyiş" title="Yiğiş / yoyiş  ( [ )">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
@@ -1033,6 +1033,11 @@ const MANAGER_NOTES = {"RIXSIYEV ABDULLOX RAXMATULLA O‘G‘LI": "06.10.2026 da
   "RAXIMOV KAMRONBEK SHUXRAT O‘G‘LI": "Qorasaroy Chakanada 13.10.2026 – 31.10.2026 oralig'ida ishlagan — bu yerda faqat shu davrdagi savdosi hisoblanadi (oldingi savdolari Qorasaroy Online hisobiga o'tkazilgan; 01.11.2026 dan Hasanboy filialiga oʻtgan)."};
 Object.assign(MANAGER_NOTES, {"HOJIAKBAROV BAHODIRJON RUSTAMXON O‘G‘LI": "Yil boshidan 31.08.2026 gacha Qorasaroy Chakanada ishlagan (savdosi 'Sotuvçi' ustunidan olingan); 31.08.2026 da ishdan bo'shagan.", "MAMARAXIMOV IZZATILLA XIKMATILLA O‘G‘LI": "Yanvar-aprel oylarida Qorasaroy Chakanada ishlagan; mayidan boshlab bu filialda yo'q.", "ERKINOV MURODBEK TO‘LQINJON O‘G‘LI": "Yanvar-aprel oylarida Qorasaroy Chakanada ishlagan; mayidan boshlab bu filialda yo'q.", "PIRMATOV SALOHIDDIN FAZLIDDIN O‘G‘LI": "Qorasaroy Chakanada 2026 yil iyunidan 16.10.2026 gacha ishlagan; 17.10.2026 dan Ta'minot bo'limiga o'tgan.", "BAXODIROV MUHAMMADBOBUR BAXTIYOR O‘G‘LI": "Yil boshidan avgustgacha Qorasaroy Chakanada ishlagan (savdosi 'Mas'ul shaxs' ustunidan olingan)."});
 const BONUS_RATE = 0.001;
+// 2026-12-01 (HR): RIXSIYEV ABDULLOX noyabrdan - Şiribom Sotuvçi qoidasi: FAQAT tölangan summadan 0,5%
+// (savdo bonusi 0,1% va tölov bonusi 0,1% / 90% şarti yöq; bitta odam - TOP-3 yöq).
+const SOTUVCHI_USULI = {"RIXSIYEV ABDULLOX RAXMATULLA": "2026-11"};
+const SOTUVCHI_FOIZ = 0.005;
+function sotUsul(name, mk){ const n = String(name||'').toUpperCase(); for(const p in SOTUVCHI_USULI){ if(n.indexOf(p)===0 && String(mk||'') >= SOTUVCHI_USULI[p]) return true; } return false; }
 </script>
 <script>
 /* ---------------- Data prep ---------------- */
@@ -1805,9 +1810,10 @@ function renderOverview(){
         const f = frozenOf(fz, m.manager);
         const pp = (fzPay && f && f.sotuv) ? f.tolangan/f.sotuv*100 : (m.total ? m.paid/m.total*100 : 0);
         const ppc = pp>=90 ? 'var(--green)' : (pp>=60 ? 'var(--amber)' : 'var(--red)');
-        const elig = (k.total>0 ? k.paid/k.total*100 : 0) >= PAY_BONUS_THRESHOLD;
-        const sB = (fzSale && f) ? f.sotuv_bonus : k.total*BONUS_RATE;
-        const pB = (fzPay && f) ? f.pul_bonus : (elig ? k.paid*BONUS_RATE : 0);
+        const _su = sotUsul(m.manager, curMonthKey());
+        const elig = _su || (k.total>0 ? k.paid/k.total*100 : 0) >= PAY_BONUS_THRESHOLD;
+        const sB = (fzSale && f) ? f.sotuv_bonus : (_su ? 0 : k.total*BONUS_RATE);
+        const pB = (fzPay && f) ? f.pul_bonus : (_su ? k.paid*SOTUVCHI_FOIZ : (elig ? k.paid*BONUS_RATE : 0));
         const bonus = sB + pB;
         const offPct = (fzPay && f && f.sotuv) ? f.tolangan/f.sotuv*100 : null;
         const hintTxt = (fzPay && f)
@@ -1986,16 +1992,17 @@ function renderManagers(){
   const _tot = [];
   const html = rows.map((m,i)=>{
     m.unpaid = Math.max(0, m.total - m.paid);
-    const bonusSale = m.saleFz ? m.bonusSale : m.total*BONUS_RATE;
+    const sotU = sotUsul(m.manager, mk);
+    const bonusSale = m.saleFz ? m.bonusSale : (sotU ? 0 : m.total*BONUS_RATE);
     const payRatio = m.total>0 ? (m.paid/m.total*100) : 0;
-    const noPayBonus = mk < PAY_BONUS_BOSHLANISH;
-    const payEligible = noPayBonus ? false : (m.payFz ? (m.bonusPay>0) : (payRatio >= PAY_BONUS_THRESHOLD));
-    const bonusPay = m.payFz ? m.bonusPay : (payEligible ? m.paid*BONUS_RATE : 0);
+    const noPayBonus = !sotU && mk < PAY_BONUS_BOSHLANISH;
+    const payEligible = sotU ? true : (noPayBonus ? false : (m.payFz ? (m.bonusPay>0) : (payRatio >= PAY_BONUS_THRESHOLD)));
+    const bonusPay = m.payFz ? m.bonusPay : (sotU ? m.paid*SOTUVCHI_FOIZ : (payEligible ? m.paid*BONUS_RATE : 0));
     const amountNeeded = payEligible ? 0 : Math.max(0, m.total*(PAY_BONUS_THRESHOLD/100) - m.paid);
     const bonusTotal = bonusSale+bonusPay;
     _tot.push({total:m.total, paid:m.paid, unpaid:m.unpaid, orders:m.orders, b1:bonusSale, b2:bonusPay, bt:bonusTotal});
     const ppc = payRatio>=90 ? 'var(--green)' : (payRatio>=60 ? 'var(--amber)' : 'var(--red)');
-    const hint = noPayBonus ? "Bu oyda tölov bonusi tizimi bölmagan" : (payEligible ? "Tölov bonusi hisoblandi" : (m.payFz ? "Muddat tugadi, tölov bonusi berilmadi" : '90% gaça '+fmtSumShort(amountNeeded)+' kerak'));
+    const hint = sotU ? "Sotuvçi qoidasi: tölangan summadan 0,5%" : noPayBonus ? "Bu oyda tölov bonusi tizimi bölmagan" : (payEligible ? "Tölov bonusi hisoblandi" : (m.payFz ? "Muddat tugadi, tölov bonusi berilmadi" : '90% gaça '+fmtSumShort(amountNeeded)+' kerak'));
     const posTotal = monthOrders.filter(o=>o.manager===m.manager && o.source==='pos').reduce((s,o)=>s+o.total,0);
     const posNote = (posTotal>0 && !m.saleFz)
       ? `<div class="pos-note"><b>POS kassa savdosi:</b> ${fmtSum(posTotal)} şu sotuvçining umumiy sotilgan va tölangan summasiga qöşib hisoblangan (Qorasaroy filiali POS_1).</div>`
@@ -2402,7 +2409,7 @@ function renderMonths(){
     if(!m.cur || m.fz) return;
     const ag = aggregateByManager(ckKept(RAW_ORDERS.filter(o=>o.dkey && o.dkey.slice(0,7)===m.k))).filter(x=>x.total>0 && !mgrHidden(x.manager, m.k));
     m.live = {}; let bs=0, bp=0;
-    ag.forEach(x=>{ const sv = x.total*BONUS_RATE; const pr = x.total>0 ? x.paid/x.total*100 : 0; const pv = pr>=PAY_BONUS_THRESHOLD ? x.paid*BONUS_RATE : 0; m.live[x.manager] = sv+pv; bs+=sv; bp+=pv; });
+    ag.forEach(x=>{ const _su = sotUsul(x.manager, m.k); const sv = _su ? 0 : x.total*BONUS_RATE; const pr = x.total>0 ? x.paid/x.total*100 : 0; const pv = _su ? x.paid*SOTUVCHI_FOIZ : (pr>=PAY_BONUS_THRESHOLD ? x.paid*BONUS_RATE : 0); m.live[x.manager] = sv+pv; bs+=sv; bp+=pv; });
     m.bS = bs; m.bP = bp;
   });
   const full = list.filter(m=>!m.cur && !m.noOrders);   // statistika faqat buyurtma ma'lumoti bor oylardan (yanvar-fevral kirmaydi)
