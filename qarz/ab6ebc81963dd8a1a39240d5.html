@@ -30,12 +30,12 @@ input[type=search]{flex:1 1 200px;min-width:0;padding:11px 12px;border:1px solid
 <div class="bar"><input type="search" id="s" placeholder="Mijoz yoki hujjat raqami..."><button class="ch" id="ta">Hammasini ochish</button></div>
 <div id="out"></div></div>
 <script>
-const DATA=[{"c":"ASROR AKA 1964","d":"2026-12-17","n":"S125825","s":445658.0,"q":445658.0},{"c":"DONIYOR BOSS","d":"2026-12-02","n":"S119834","s":1845000.0,"q":1845000.0},{"c":"DONIYOR BOSS","d":"2026-12-09","n":"S122702","s":60000.0,"q":60000.0},{"c":"MUROD  ABDIYEV","d":"2026-11-22","n":"S115004","s":260000.0,"q":160500.0},{"c":"MUROD  ABDIYEV","d":"2026-11-28","n":"S117598","s":55000.0,"q":55000.0},{"c":"MUROD  ABDIYEV","d":"2026-12-01","n":"S119409","s":7000.0,"q":7000.0},{"c":"OLIM AKA KLIENT 0035","d":"2026-11-28","n":"S118105","s":279000.0,"q":279000.0},{"c":"OLIM AKA KLIENT 0035","d":"2026-12-17","n":"S125788","s":255000.0,"q":255000.0},{"c":"SAID (DIAS) (FAXRIYOR)","d":"2026-12-20","n":"S128477","s":83000.0,"q":83000.0},{"c":"TURSUNBOY AKA 7707","d":"2026-12-15","n":"S124776","s":1496500.0,"q":1496500.0},{"c":"TURSUNBOY AKA 7707","d":"2026-12-19","n":"S127107","s":2950000.0,"q":2950000.0},{"c":"TURSUNBOY AKA 7707","d":"2026-12-21","n":"S128551","s":683000.0,"q":683000.0}];const TODAY=new Date("2026-12-23");
+const DATA=[{"c":"ASROR AKA 1964","d":"2026-12-17","n":"S125825","s":445658.0,"q":445658.0},{"c":"DONIYOR BOSS","d":"2026-12-02","n":"S119834","s":1845000.0,"q":1845000.0},{"c":"DONIYOR BOSS","d":"2026-12-09","n":"S122702","s":60000.0,"q":60000.0},{"c":"MUROD  ABDIYEV","d":"2026-11-22","n":"S115004","s":260000.0,"q":160500.0},{"c":"MUROD  ABDIYEV","d":"2026-11-28","n":"S117598","s":55000.0,"q":55000.0},{"c":"MUROD  ABDIYEV","d":"2026-12-01","n":"S119409","s":7000.0,"q":7000.0},{"c":"OLIM AKA KLIENT 0035","d":"2026-11-28","n":"S118105","s":279000.0,"q":279000.0},{"c":"OLIM AKA KLIENT 0035","d":"2026-12-17","n":"S125788","s":255000.0,"q":255000.0},{"c":"SAID (DIAS) (FAXRIYOR)","d":"2026-12-20","n":"S128477","s":83000.0,"q":83000.0}];const TODAY=new Date("2026-12-26");
 const fm=n=>Math.round(n).toLocaleString("ru-RU").replace(/ /g," ");
 const fd=s=>s.slice(8)+"."+s.slice(5,7)+"."+s.slice(0,4);
 const days=s=>Math.floor((TODAY-new Date(s))/864e5);
 let onlyOpen=true,onlyOver=false;const OPEN=new Set();
-document.getElementById("sub").textContent="Abdiyev Murod · Hasanboy filiali · holat: 23.12.2026 09:28";
+document.getElementById("sub").textContent="Abdiyev Murod · Hasanboy filiali · holat: 26.12.2026 10:52";
 function draw(){
  const t=document.getElementById("s").value.trim().toLowerCase();
  let rows=DATA.filter(r=>(!onlyOpen||r.q>0)&&(!onlyOver||(r.q>0&&days(r.d)>3))&&(!t||(r.c+" "+r.n).toLowerCase().includes(t)));
