@@ -30,12 +30,12 @@ input[type=search]{flex:1 1 200px;min-width:0;padding:11px 12px;border:1px solid
 <div class="bar"><input type="search" id="s" placeholder="Mijoz yoki hujjat raqami..."><button class="ch" id="ta">Hammasini ochish</button></div>
 <div id="out"></div></div>
 <script>
-const DATA=[{"c":"2026 ABDUVOXID AKA NAVOIY HAYRIYA","d":"2026-07-30","n":"S54799","s":466000.0,"q":466000.0},{"c":"SHERZOD AKA PURCHASING (1/1 prixod)","d":"2026-07-31","n":"S60326","s":5510000.0,"q":3210979.0},{"c":"VITALIK 1192","d":"2026-07-16","n":"S53265","s":3359000.0,"q":3047500.0}];const TODAY=new Date("2026-12-27");
+const DATA=[{"c":"2026 ABDUVOXID AKA NAVOIY HAYRIYA","d":"2026-07-30","n":"S54799","s":466000.0,"q":466000.0},{"c":"SHERZOD AKA PURCHASING (1/1 prixod)","d":"2026-07-31","n":"S60326","s":5510000.0,"q":3210979.0},{"c":"VITALIK 1192","d":"2026-07-16","n":"S53265","s":3359000.0,"q":2400000.0}];const TODAY=new Date("2026-12-28");
 const fm=n=>Math.round(n).toLocaleString("ru-RU").replace(/ /g," ");
 const fd=s=>s.slice(8)+"."+s.slice(5,7)+"."+s.slice(0,4);
 const days=s=>Math.floor((TODAY-new Date(s))/864e5);
 let onlyOpen=true,onlyOver=false;const OPEN=new Set();
-document.getElementById("sub").textContent="Raimova Zumrad · Şiribom Online · holat: 27.12.2026 09:25";
+document.getElementById("sub").textContent="Raimova Zumrad · Şiribom Online · holat: 28.12.2026 13:06";
 function draw(){
  const t=document.getElementById("s").value.trim().toLowerCase();
  let rows=DATA.filter(r=>(!onlyOpen||r.q>0)&&(!onlyOver||(r.q>0&&days(r.d)>3))&&(!t||(r.c+" "+r.n).toLowerCase().includes(t)));
