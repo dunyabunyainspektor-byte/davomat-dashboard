@@ -704,7 +704,7 @@
     Menejer ustuni: <b>Sotuvçi</b><br>
     Savdo nuqtasi: <b>Qorasaroy filiali POS_1</b><br>
     Davr: <b>Yanvar 2027</b><br>
-    Oxirgi yangilaniş: <b>01.01.2027 23:47</b>
+    Oxirgi yangilaniş: <b>02.01.2027 00:02</b>
   </div>
   <button type="button" id="sbToggle" class="sb-toggle" aria-label="Yon panelni yiğiş / yoyiş" title="Yiğiş / yoyiş  ( [ )">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
@@ -1047,7 +1047,7 @@ function bajNoteHtml(b){ b = b || {done:0, wait:0, waitN:0}; return `<div class=
 // (savdo bonusi 0,1% va tölov bonusi 0,1% / 90% şarti yöq; bitta odam - TOP-3 yöq).
 const SOTUVCHI_USULI = {"RIXSIYEV ABDULLOX RAXMATULLA": "2026-11", "RAVSHANOV OTABEK DILMUROD": "2026-12"};   // 2026-12-24 (HR): Otabek ham Rixsiyev kabi
 const SOTUVCHI_FOIZ = 0.005;
-/*SOY:START*/const SOTUVCHI_OY_HOLATI = {"RIXSIYEV ABDULLOX RAXMATULLA": {"2026-12": {"oy_oxiri": {"total": 13848000.0, "paid": 12218000.0, "vaqt": "2026-12-01 13:37:36"}}, "2026-11": {"yopilish": {"total": 684517423.34, "paid": 676339320.34, "vaqt": "2026-12-07 16:31:53"}}}};/*SOY:END*/
+/*SOY:START*/const SOTUVCHI_OY_HOLATI = {"RIXSIYEV ABDULLOX RAXMATULLA": {"2026-12": {"oy_oxiri": {"total": 13848000.0, "paid": 12218000.0, "vaqt": "2026-12-01 13:37:36"}, "yopilish": {"total": 461315170.5, "paid": 459540742.06, "vaqt": "2027-01-02 00:01:39"}}, "2026-11": {"yopilish": {"total": 684517423.34, "paid": 676339320.34, "vaqt": "2026-12-07 16:31:53"}}}, "RAVSHANOV OTABEK DILMUROD": {"2026-12": {"yopilish": {"total": 17444323.2, "paid": 14204323.2, "vaqt": "2027-01-02 00:01:54"}}}};/*SOY:END*/
 // Oylik tasdiqlanganda tölov >=90% bölsa tasdiqlangan oylikdagi natija qoladi; aks holda keyingi oy 15-sanasigaça jonli, keyin 15-sanadagi holatda.
 function sotMuz(name, mk){
   const n = String(name||'').toUpperCase(); let r = null;
